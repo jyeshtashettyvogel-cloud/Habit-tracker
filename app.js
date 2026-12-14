@@ -94,18 +94,23 @@ form.addEventListener("submit", (e) => {
 
 render();
 
-// Dark mode: remember the choice in localStorage under "theme"
+// Dark mode: the "dark" class goes on <html>. The small script in index.html sets it
+// before the page is drawn; the code below keeps the button and the saved choice in step.
 const themeButton = document.getElementById("theme-toggle");
+const root = document.documentElement;
 
-function applyTheme(theme) {
-  document.body.classList.toggle("dark", theme === "dark");
-  themeButton.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+function updateThemeButton() {
+  themeButton.textContent = root.classList.contains("dark") ? "Light mode" : "Dark mode";
 }
 
 themeButton.addEventListener("click", () => {
-  const next = document.body.classList.contains("dark") ? "light" : "dark";
-  localStorage.setItem("theme", next);
-  applyTheme(next);
+  const isDark = root.classList.toggle("dark");
+  try {
+    localStorage.setItem("theme", isDark ? "dark" : "light");
+  } catch {
+    // Storage is blocked, so the choice just won't be remembered
+  }
+  updateThemeButton();
 });
 
-applyTheme(localStorage.getItem("theme"));
+updateThemeButton();
