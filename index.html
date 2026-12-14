@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Habit Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Habit Tracker</h1>
+    <p id="today-date"></p>
+    <p id="summary"></p>
+
+    <form id="habit-form">
+      <input id="habit-input" type="text" placeholder="New habit, e.g. Drink water" autocomplete="off">
+      <select id="habit-type" aria-label="Good or bad habit">
+        <option value="good">Good habit</option>
+        <option value="bad">Bad habit</option>
+      </select>
+      <button type="submit">Add</button>
+    </form>
+
+    <ul id="habit-list"></ul>
+    <p id="empty">No habits yet. Add your first one above.</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
