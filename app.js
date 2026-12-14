@@ -93,3 +93,19 @@ form.addEventListener("submit", (e) => {
 });
 
 render();
+
+// Dark mode: remember the choice in localStorage under "theme"
+const themeButton = document.getElementById("theme-toggle");
+
+function applyTheme(theme) {
+  document.body.classList.toggle("dark", theme === "dark");
+  themeButton.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+}
+
+themeButton.addEventListener("click", () => {
+  const next = document.body.classList.contains("dark") ? "light" : "dark";
+  localStorage.setItem("theme", next);
+  applyTheme(next);
+});
+
+applyTheme(localStorage.getItem("theme"));

@@ -62,3 +62,20 @@ li.done {
 .delete { color: #b91c1c; border-color: #fca5a5; }
 
 #empty { color: #6b7280; text-align: center; }
+
+/* Dark mode: these rules apply when <body> has the "dark" class */
+#theme-toggle { float: right; }
+
+body.dark { background: #111827; color: #e5e7eb; }
+body.dark main { background: #1f2937; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5); }
+body.dark #today-date,
+body.dark #empty { color: #9ca3af; }
+body.dark button { background: #374151; color: #e5e7eb; border-color: #6b7280; }
+body.dark button:hover { background: #4b5563; }
+body.dark input[type="text"],
+body.dark select { background: #374151; color: #e5e7eb; border: 1px solid #6b7280; border-radius: 6px; }
+body.dark li { border-color: #374151; }
+body.dark li .name.good { color: #4ade80; }
+body.dark li .name.bad { color: #f87171; }
+body.dark li.done { background: #1e3a8a; border-color: #3b82f6; color: #bfdbfe; }
+body.dark .delete { color: #fca5a5; border-color: #7f1d1d; }
